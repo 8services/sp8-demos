@@ -399,9 +399,18 @@
     document.querySelectorAll('select').forEach((s) => { const first = [...s.options].find((o) => o.classList.contains(l)); if (first) s.value = first.value; });
     try { localStorage.setItem('lumbre-lang', l); } catch (e) {}
   };
-  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)));
+  // Language: /es/ or /en/ in the address wins (links in Spanish or English posts).
+  // Plain address: last choice, else the browser's language; then move to /es/ or /en/.
+  const pathLang = (location.pathname.match(/\/(es|en)(\/|\/index\.html)?$/) || [])[1];
+  const base = pathLang ? location.pathname.replace(/(es|en)(\/|\/index\.html)?$/, '') : location.pathname.replace(/index\.html$/, '');
+  const goTo = (l) => { if (location.protocol !== 'file:') history.replaceState(null, '', base + l + '/' + location.hash); };
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.set); goTo(b.dataset.set); }));
   let saved = null; try { saved = localStorage.getItem('lumbre-lang'); } catch (e) {}
-  setLang(saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'es'));
+  const browser = (navigator.languages || [navigator.language || 'es']).map((x) => String(x).toLowerCase());
+  const guess = /^(es|ca|gl|eu)/.test(browser[0] || 'es') ? 'es' : 'en';
+  const lang = pathLang || saved || guess;
+  setLang(lang);
+  if (!pathLang && location.protocol !== 'file:') location.replace(base + lang + '/' + location.hash);
 
   const booking = document.getElementById('booking'), frame = booking.querySelector('iframe');
   document.querySelectorAll('[data-open-booking]').forEach((b) => b.addEventListener('click', (e) => {
