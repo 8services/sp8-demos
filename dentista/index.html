@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Dental Lumbre · Demo de SP8.digital</title>
+<link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17322f; --soft: #51625f; --line: #e3ebe9; --bg: #ffffff; --tint: #f3f8f7;
+    --brand: #0f7d72; --brand-dark: #0b5e56; --warm: #f2a33a; --warm-soft: #fff4e3;
+    --radius: 14px; --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: var(--bg); font-size: 17px; line-height: 1.55; }
+  a { color: var(--brand); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  [data-lang="en"] .es, [data-lang="es"] .en { display: none !important; }
+
+  /* Demo bar */
+  .demo { background: #1d2b2a; color: #f4f7f6; font-size: 14px; }
+  .demo .wrap { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap; }
+  .demo b { color: var(--warm); }
+  .lang { display: inline-flex; border: 1px solid #4a5b59; border-radius: 999px; overflow: hidden; }
+  .lang button { background: none; border: 0; color: #cfdad8; font: inherit; font-weight: 600; padding: 4px 12px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: #f4f7f6; color: #1d2b2a; }
+
+  /* Header */
+  header.top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 20; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; }
+  .logo small { display: block; font-weight: 500; font-size: 12.5px; color: var(--soft); letter-spacing: .02em; }
+  .logo svg { flex: none; }
+  nav.links { display: flex; gap: 22px; font-size: 15px; }
+  nav.links a { color: var(--ink); text-decoration: none; }
+  nav.links a:hover { color: var(--brand); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 12px 22px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
+  .btn-main { background: var(--brand); color: #fff; }
+  .btn-main:hover { background: var(--brand-dark); }
+  .btn-line { border-color: var(--brand); color: var(--brand); background: #fff; }
+  .btn-sm { padding: 9px 16px; font-size: 15px; }
+  @media (max-width: 860px) { nav.links { display: none; } }
+
+  /* Hero */
+  .hero { background: var(--tint); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; padding-top: 64px; padding-bottom: 64px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 14px; font-weight: 600; color: var(--brand-dark); background: #dcefec; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; }
+  .lead { font-size: 19px; color: var(--soft); margin: 0 0 28px; max-width: 34em; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; font-size: 15px; color: var(--soft); }
+  .facts span::before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 7px; }
+  .hero-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 14px 40px rgba(23, 50, 47, .08); }
+  .hero-card h3 { margin: 0 0 6px; font-size: 18px; }
+  .hero-card p { margin: 0 0 16px; color: var(--soft); font-size: 15px; }
+  .book-steps { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 15px; color: var(--ink); }
+  .book-steps li::before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 8px; }
+  dialog.booking { border: 0; border-radius: 18px; padding: 0; width: min(760px, calc(100vw - 24px)); height: min(820px, calc(100vh - 24px)); box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+  dialog.booking::backdrop { background: rgba(23, 50, 47, .45); }
+  dialog.booking .bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  dialog.booking .bar button { border: 0; background: none; font: inherit; font-size: 22px; cursor: pointer; color: var(--soft); line-height: 1; }
+  dialog.booking iframe { border: 0; width: 100%; height: calc(100% - 52px); display: block; }
+  .note { font-size: 13px; color: var(--soft); margin-top: 14px; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; } }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
+  .sub { color: var(--soft); margin: 0 0 36px; max-width: 40em; }
+
+
+  /* Logo + photos (added 30 Dec) */
+  .wordmark { font-weight: 800; font-size: 25px; letter-spacing: -.03em; line-height: 1; }
+  .wordmark small { font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--brand) !important; margin-top: 4px; }
+  .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; display: block; }
+  .hero-media { position: relative; }
+  .hero .wrap { grid-template-columns: 1fr 1.05fr; }
+  /* Photo + booking strip as one card */
+  .hero-media { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(23, 50, 47, .12); }
+  .hero-media .photo { aspect-ratio: 4 / 2.9; border-radius: 0; box-shadow: none; }
+  .hero-media .hero-card { margin: 0; max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 18px 22px 16px;
+    display: grid; grid-template-columns: 1fr auto; grid-template-areas: "t b" "s b" "n n"; column-gap: 18px; align-items: center; }
+  .hero-media .hero-card h3 { grid-area: t; margin: 0 0 2px; }
+  .hero-media .hero-card > p:not(.note) { grid-area: s; margin: 0; }
+  .hero-media .hero-card button { grid-area: b; width: auto !important; margin: 0 !important; white-space: nowrap; }
+  .hero-media .hero-card .note { grid-area: n; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+  .hero-media .book-steps { display: none; }
+  @media (max-width: 520px) { .hero-media .hero-card { grid-template-columns: 1fr; grid-template-areas: "t" "s" "b" "n"; } .hero-media .hero-card button { width: 100% !important; margin-top: 12px !important; } }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .ico svg { width: 24px; height: 24px; stroke: var(--brand); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .split .photo { aspect-ratio: 4 / 3; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 26px; } }
+  .family { background: var(--tint); }
+  .family ul { padding: 0; margin: 18px 0 26px; list-style: none; display: grid; gap: 10px; }
+  .family li::before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 9px; }
+  .visit .steps { grid-template-columns: 1fr; gap: 12px; }
+  .info.with-photo { grid-template-columns: 1.1fr 1fr 1fr; align-items: stretch; }
+  .info.with-photo .photo { min-height: 240px; }
+  @media (max-width: 960px) { .info.with-photo { grid-template-columns: 1fr; } }
+
+  /* Treatments */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: #fff; }
+  .card h3 { margin: 10px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15.5px; }
+  .ico { width: 42px; height: 42px; border-radius: 12px; background: #e6f4f2; display: grid; place-items: center; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { background: var(--tint); border-radius: var(--radius); padding: 24px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--soft); font-size: 15.5px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Behind the scenes (for owners) */
+  .owners { background: var(--warm-soft); border-top: 1px solid #f6dfb9; border-bottom: 1px solid #f6dfb9; }
+  .owners .tag { display: inline-block; font-size: 13px; font-weight: 700; color: #8a5a12; background: #fde5bd; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .sys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sys .card { border-color: #f1dcb6; }
+  .sys .card h3 { margin-top: 0; }
+  .sys ul { margin: 10px 0 0; padding-left: 18px; color: var(--soft); font-size: 15px; }
+  @media (max-width: 860px) { .sys { grid-template-columns: 1fr; } }
+
+  /* Info */
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .info .card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 12px 0 0; font-size: 15.5px; }
+  .info dt { font-weight: 600; }
+  .info dd { margin: 0; color: var(--soft); }
+  @media (max-width: 760px) { .info { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 18px; }
+  summary::after { content: "+"; color: var(--brand); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--soft); max-width: 46em; }
+
+  /* Form */
+  .form-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+  form { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 14px; }
+  label { font-size: 14px; font-weight: 600; display: grid; gap: 6px; }
+  input, select, textarea { font: inherit; font-size: 16px; border: 1px solid #cfdcda; border-radius: 10px; padding: 11px 12px; color: var(--ink); background: #fff; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--soft); }
+  .check input { margin-top: 3px; }
+  .done { display: none; background: #e6f4f2; border: 1px solid #b9e0da; border-radius: 12px; padding: 16px; font-size: 15.5px; }
+  @media (max-width: 860px) { .form-wrap, .two { grid-template-columns: 1fr; } }
+
+  footer { background: #1d2b2a; color: #cbd7d5; font-size: 14px; padding: 36px 0; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  /* Chat bubble (stand-in until the HighLevel widget is embedded) */
+  .chat-btn { position: fixed; right: 20px; bottom: 20px; z-index: 40; background: var(--brand); color: #fff; border: 0; border-radius: 999px; padding: 14px 20px; font: inherit; font-weight: 600; box-shadow: 0 10px 26px rgba(15, 125, 114, .35); cursor: pointer; display: flex; gap: 10px; align-items: center; }
+  .chat { position: fixed; right: 20px; bottom: 84px; z-index: 40; width: min(370px, calc(100vw - 40px)); background: #fff; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .18); overflow: hidden; display: none; }
+  .chat.open { display: block; }
+  .chat-head { background: var(--brand); color: #fff; padding: 14px 16px; }
+  .chat-head b { display: block; }
+  .chat-head small { opacity: .85; }
+  .chat-body { padding: 14px; display: grid; gap: 10px; max-height: 360px; overflow: auto; background: #f7faf9; }
+  .msg { padding: 10px 13px; border-radius: 14px; font-size: 14.5px; max-width: 85%; }
+  .msg.bot { background: #fff; border: 1px solid var(--line); }
+  .msg.me { background: var(--brand); color: #fff; justify-self: end; }
+  .chat-foot { padding: 10px 14px 14px; font-size: 12.5px; color: var(--soft); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body data-lang="es">
+
+<div class="demo">
+  <div class="wrap">
+    <div>
+      <span class="es"><b>Demo de SP8.digital.</b> Esta clínica no existe. Prueba el chat, elige una hora o rellena el formulario y verás qué recibiría un paciente.</span>
+      <span class="en"><b>An SP8.digital demo.</b> This clinic doesn't exist. Try the chat, pick a time or fill in the form to see what a patient would get.</span>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-pressed="true">ES</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <img src="img/logo-mark.svg" width="42" height="42" alt="">
+      <span class="wordmark">Lumbre<small><span class="es">Clínica dental · Alicante</span><span class="en">Dental clinic · Alicante</span></small></span>
+    </a>
+    <nav class="links">
+      <a href="#tratamientos"><span class="es">Tratamientos</span><span class="en">Treatments</span></a>
+      <a href="#primera-visita"><span class="es">Primera visita</span><span class="en">First visit</span></a>
+      <a href="#horario"><span class="es">Horario</span><span class="en">Hours</span></a>
+      <a href="#preguntas"><span class="es">Preguntas</span><span class="en">Questions</span></a>
+    </nav>
+    <a class="btn btn-main btn-sm" href="#cita" data-open-booking><span class="es">Pide cita</span><span class="en">Book a visit</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="es">Respondemos a cualquier hora</span><span class="en">We answer at any hour</span></span>
+      <h1><span class="es">Pide tu cita cuando te venga bien. Incluso a las once de la noche.</span><span class="en">Book your visit when it suits you. Even at eleven at night.</span></h1>
+      <p class="lead"><span class="es">Elige una hora aquí mismo, escríbenos por el chat o por WhatsApp. Si llamas y no podemos coger el teléfono, te escribimos en un minuto para darte cita.</span><span class="en">Pick a time right here, or message us in the chat or on WhatsApp. If you call and we can't pick up, we text you within a minute to book you in.</span></p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#cita" data-open-booking><span class="es">Elegir una hora</span><span class="en">Choose a time</span></a>
+        <button class="btn btn-line" type="button" data-open-chat><span class="es">Preguntar por el chat</span><span class="en">Ask in the chat</span></button>
+      </div>
+      <div class="facts">
+        <span class="es">Hablamos español e inglés</span><span class="en">We speak Spanish and English</span>
+        <span class="es">Recordatorio el día antes</span><span class="en">Reminder the day before</span>
+        <span class="es">Cambia o cancela por WhatsApp</span><span class="en">Change or cancel on WhatsApp</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img class="photo" src="img/hero-patient.jpg" alt="Paciente sonriendo en el sillón de la clínica" width="1400" height="1055">
+    <div class="hero-card" id="cita">
+      <h3><span class="es">Primera visita: elige una hora</span><span class="en">First visit: choose a time</span></h3>
+      <p><span class="es">Revisión y plan de tratamiento, unos 30 minutos.</span><span class="en">Check-up and treatment plan, about 30 minutes.</span></p>
+      <ul class="book-steps">
+        <li><span class="es">Ves las horas libres de verdad</span><span class="en">You see the real free times</span></li>
+        <li><span class="es">Eliges una y queda reservada al momento</span><span class="en">Pick one and it's booked on the spot</span></li>
+        <li><span class="es">Recordatorio el día antes</span><span class="en">A reminder the day before</span></li>
+      </ul>
+      <button class="btn btn-main" style="width:100%;margin-top:6px" type="button" data-open-booking><span class="es">Ver horas libres</span><span class="en">See free times</span></button>
+      <p class="note"><span class="es">Demo: es el calendario real de la clínica de prueba. Puedes reservar; nadie vendrá a atenderte.</span><span class="en">Demo: this is the test clinic's real calendar. You can book; nobody will be there. The booking page is in Spanish for now.</span></p>
+    </div>
+    </div>
+  </div>
+</div>
+
+<section id="tratamientos">
+  <div class="wrap">
+    <h2><span class="es">Tratamientos</span><span class="en">Treatments</span></h2>
+    <p class="sub"><span class="es">Lo que hace una clínica dental de barrio. En la primera visita te explicamos qué necesitas y cuánto cuesta, por escrito, antes de empezar nada.</span><span class="en">What a neighborhood dental clinic does. At the first visit we explain what you need and what it costs, in writing, before anything starts.</span></p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M13 11l3-3c1.5-1.5 3.5-1.5 5 0"/><path d="M14 5l1 1M17 3l1 1M11 7l1 1"/></svg></div><h3><span class="es">Revisión y limpieza</span><span class="en">Check-up and cleaning</span></h3><p><span class="es">Revisión completa y limpieza profesional, cada cuanto te indique tu dentista.</span><span class="en">A full check-up and a professional clean, as often as your dentist advises.</span></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-2 0-3.5 1.6-3.5 4 0 3 1.5 5 2 8 .3 2 .8 4 2 4s1.5-2.5 1.8-4c.2-1 .6-1.5 1.7-1.5s1.5.5 1.7 1.5c.3 1.5.6 4 1.8 4s1.7-2 2-4c.5-3 2-5 2-8 0-2.4-1.5-4-3.5-4-1.5 0-2.5 1-4 1s-2.5-1-4-1z"/></svg></div><h3><span class="es">Empastes</span><span class="en">Fillings</span></h3><p><span class="es">Para tratar una caries. Del color del diente.</span><span class="en">To treat a cavity. Tooth-colored.</span></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 13h9a4.5 4.5 0 0 1-9 0z"/><path d="M9 9h.01M15 9h.01"/></svg></div><h3><span class="es">Ortodoncia</span><span class="en">Orthodontics</span></h3><p><span class="es">Brackets o alineadores transparentes, para niños y adultos.</span><span class="en">Braces or clear aligners, for children and adults.</span></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4H8z"/><path d="M12 7v14"/><path d="M9 10l6 2M9 14l6 2M9 18l6 2"/></svg></div><h3><span class="es">Implantes</span><span class="en">Implants</span></h3><p><span class="es">Para sustituir un diente que falta. Primero valoramos si es tu caso.</span><span class="en">To replace a missing tooth. First we check whether it suits you.</span></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></div><h3><span class="es">Blanqueamiento</span><span class="en">Whitening</span></h3><p><span class="es">En la clínica o en casa, siempre tras una revisión.</span><span class="en">In the clinic or at home, always after a check-up.</span></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></div><h3><span class="es">Dentista infantil</span><span class="en">Children's dentistry</span></h3><p><span class="es">Primeras visitas tranquilas para que los peques le pierdan el miedo.</span><span class="en">Calm first visits so little ones lose their fear.</span></p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg></div><h3><span class="es">Urgencias</span><span class="en">Urgent visits</span></h3><p><span class="es">Dolor o un diente roto: escríbenos y te buscamos hueco ese mismo día si es posible.</span><span class="en">Pain or a broken tooth: message us and we'll try to fit you in that day.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="family" id="familias">
+  <div class="wrap split">
+    <img class="photo" src="img/kids.jpg" alt="Niña sonriendo en el sillón del dentista con un cepillo de dientes" width="1400" height="1055" loading="lazy">
+    <div>
+      <h2><span class="es">Dentista para toda la familia</span><span class="en">A dentist for the whole family</span></h2>
+      <p class="sub" style="margin-bottom:0"><span class="es">De la primera visita de los peques a la revisión de los abuelos, en la misma clínica y con el mismo trato tranquilo.</span><span class="en">From the little ones' first visit to the grandparents' check-up, in the same clinic, with the same calm care.</span></p>
+      <ul class="es"><li>Primeras visitas sin prisa, para perderle el miedo</li><li>Citas de tarde, para después del cole y del trabajo</li><li>Te explicamos todo en español o en inglés</li></ul>
+      <ul class="en"><li>Unhurried first visits, so kids lose their fear</li><li>Afternoon slots, for after school and work</li><li>Everything explained in Spanish or English</li></ul>
+      <a class="btn btn-main" href="#cita" data-open-booking><span class="es">Pedir cita</span><span class="en">Book a visit</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="primera-visita" class="visit">
+  <div class="wrap">
+    <div class="split">
+    <div>
+    <h2><span class="es">Cómo es tu primera visita</span><span class="en">How your first visit works</span></h2>
+    <p class="sub"><span class="es">Sin sorpresas, de principio a fin.</span><span class="en">No surprises, start to finish.</span></p>
+    <div class="steps">
+      <div class="step"><h3><span class="es">Pides cita</span><span class="en">You book</span></h3><p><span class="es">Aquí, por el chat o por WhatsApp. Te llega la confirmación al momento y un recordatorio el día antes.</span><span class="en">Here, in the chat or on WhatsApp. You get a confirmation straight away and a reminder the day before.</span></p></div>
+      <div class="step"><h3><span class="es">Te revisamos</span><span class="en">We check you over</span></h3><p><span class="es">Unos 30 minutos. Te contamos lo que vemos con palabras sencillas.</span><span class="en">About 30 minutes. We tell you what we see in plain words.</span></p></div>
+      <div class="step"><h3><span class="es">Decides tú</span><span class="en">You decide</span></h3><p><span class="es">Te damos el plan y el presupuesto por escrito. Sin prisa: lo piensas en casa.</span><span class="en">You get the plan and the price in writing. No rush: think it over at home.</span></p></div>
+    </div>
+    </div>
+    <img class="photo" src="img/first-visit-xray.jpg" alt="Dentista explicando una radiografía a un paciente" width="1400" height="1055" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="owners" id="como-funciona">
+  <div class="wrap">
+    <span class="tag"><span class="es">Solo en la demo · para dueños de negocios</span><span class="en">Demo only · for business owners</span></span>
+    <h2><span class="es">Lo que hay detrás de esta web</span><span class="en">What's behind this website</span></h2>
+    <p class="sub"><span class="es">Tres sistemas que trabajan para la clínica día y noche. Todo llega a una sola bandeja de entrada, y el equipo de la clínica siempre puede contestar en persona.</span><span class="en">Three systems that work for the clinic day and night. Everything lands in one inbox, and the clinic's team can always answer in person.</span></p>
+    <div class="sys">
+      <div class="card"><h3><span class="es">1. Nunca se pierde una consulta</span><span class="en">1. No inquiry gets missed</span></h3>
+        <ul class="es"><li>Chat en la web que responde a cualquier hora</li><li>Llamada perdida: WhatsApp al paciente en un minuto</li><li>Respuesta a comentarios y mensajes de Instagram y Facebook</li></ul>
+        <ul class="en"><li>A website chat that answers at any hour</li><li>Missed call: a WhatsApp to the patient within a minute</li><li>Replies to Instagram and Facebook comments and messages</li></ul></div>
+      <div class="card"><h3><span class="es">2. Cada consulta acaba en cita</span><span class="en">2. Every inquiry heads to a booking</span></h3>
+        <ul class="es"><li>Reserva directa en el calendario de la clínica</li><li>Confirmación y recordatorio automáticos</li><li>Seguimiento a quien preguntó y no reservó</li><li>Aviso de revisión a los pacientes de hace 6 o 12 meses</li></ul>
+        <ul class="en"><li>Booking straight into the clinic's calendar</li><li>Automatic confirmation and reminder</li><li>Follow-up for people who asked but didn't book</li><li>Check-up reminders for patients from 6 or 12 months ago</li></ul></div>
+      <div class="card"><h3><span class="es">3. Pacientes contentos que vuelven</span><span class="en">3. Happy patients who come back</span></h3>
+        <ul class="es"><li>Mensaje de agradecimiento después de la visita</li><li>Petición de reseña en Google a quien quedó contento</li><li>Todo en una bandeja: web, WhatsApp, email y redes</li></ul>
+        <ul class="en"><li>A thank-you message after the visit</li><li>A Google review request to patients who were happy</li><li>One inbox for website, WhatsApp, email and social</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="horario">
+  <div class="wrap info with-photo">
+    <img class="photo" src="img/reception.jpg" alt="Recepción de la clínica" width="1400" height="1055" loading="lazy">
+    <div class="card">
+      <h3 style="margin:0"><span class="es">Horario (ejemplo)</span><span class="en">Hours (example)</span></h3>
+      <dl>
+        <dt><span class="es">Lunes a jueves</span><span class="en">Monday to Thursday</span></dt><dd>9:00–14:00 · 16:00–20:00</dd>
+        <dt><span class="es">Viernes</span><span class="en">Friday</span></dt><dd>9:00–15:00</dd>
+        <dt><span class="es">Chat y WhatsApp</span><span class="en">Chat and WhatsApp</span></dt><dd><span class="es">a cualquier hora</span><span class="en">any time</span></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 style="margin:0"><span class="es">Dónde estamos</span><span class="en">Where we are</span></h3>
+      <dl>
+        <dt><span class="es">Dirección</span><span class="en">Address</span></dt><dd><span class="es">Calle de Ejemplo, 1 · Alicante (ficticia)</span><span class="en">Calle de Ejemplo, 1 · Alicante (made up)</span></dd>
+        <dt><span class="es">Teléfono</span><span class="en">Phone</span></dt><dd><span class="es">número de demo</span><span class="en">demo number</span></dd>
+        <dt>WhatsApp</dt><dd><span class="es">número de demo</span><span class="en">demo number</span></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="es">Preguntas frecuentes</span><span class="en">Common questions</span></h2>
+    <details><summary><span class="es">¿Atendéis urgencias?</span><span class="en">Do you see urgent cases?</span></summary><p><span class="es">Sí. Escríbenos por el chat o por WhatsApp y te buscamos hueco ese mismo día si es posible. Si tienes una hinchazón que crece, fiebre o te cuesta respirar o tragar, llama al 112.</span><span class="en">Yes. Message us in the chat or on WhatsApp and we'll try to fit you in that day. If you have swelling that's spreading, a fever, or trouble breathing or swallowing, call 112.</span></p></details>
+    <details><summary><span class="es">¿Cuánto dura la primera visita?</span><span class="en">How long is the first visit?</span></summary><p><span class="es">Unos 30 minutos: revisión, explicación y presupuesto por escrito.</span><span class="en">About 30 minutes: a check-up, an explanation and a written estimate.</span></p></details>
+    <details><summary><span class="es">¿Habláis inglés?</span><span class="en">Do you speak English?</span></summary><p><span class="es">Sí, en la clínica, en el chat y por WhatsApp.</span><span class="en">Yes, in the clinic, in the chat and on WhatsApp.</span></p></details>
+    <details><summary><span class="es">¿Puedo pedir cita para mis hijos?</span><span class="en">Can I book for my children?</span></summary><p><span class="es">Claro. Indícalo al pedir la cita y te damos una hora tranquila.</span><span class="en">Of course. Say so when you book and we'll give you a quiet slot.</span></p></details>
+    <details><summary><span class="es">¿Cómo cambio o cancelo mi cita?</span><span class="en">How do I change or cancel my visit?</span></summary><p><span class="es">Responde al WhatsApp de confirmación o al recordatorio. Te proponemos otra hora.</span><span class="en">Reply to the confirmation or reminder WhatsApp and we'll offer another time.</span></p></details>
+    <details><summary><span class="es">¿Cuánto cuesta?</span><span class="en">What does it cost?</span></summary><p><span class="es">Depende de lo que necesites. Te damos el presupuesto por escrito en la primera visita, antes de empezar ningún tratamiento.</span><span class="en">It depends on what you need. You get a written estimate at the first visit, before any treatment starts.</span></p></details>
+  </div>
+</section>
+
+<section id="contacto" style="background:var(--tint)">
+  <div class="wrap form-wrap">
+    <div>
+      <h2><span class="es">¿Prefieres que te llamemos?</span><span class="en">Would you rather we called you?</span></h2>
+      <p class="sub"><span class="es">Déjanos tus datos y te contactamos para darte cita. Fuera de horario, te escribimos por WhatsApp al momento y te llamamos al abrir.</span><span class="en">Leave your details and we'll get in touch to book you in. Outside opening hours, we WhatsApp you straight away and call when we open.</span></p>
+      <p class="note"><span class="es">Demo: este formulario no envía nada. En la versión real, el paciente recibe un WhatsApp en un minuto y la clínica lo ve en su bandeja.</span><span class="en">Demo: this form sends nothing. In the real version the patient gets a WhatsApp within a minute and the clinic sees it in its inbox.</span></p>
+    </div>
+    <form id="demo-form" novalidate>
+      <div class="two">
+        <label><span class="es">Nombre</span><span class="en">Name</span><input name="name" autocomplete="off"></label>
+        <label><span class="es">Teléfono</span><span class="en">Phone</span><input name="phone" autocomplete="off" inputmode="tel"></label>
+      </div>
+      <label><span class="es">Motivo</span><span class="en">Reason</span>
+        <select name="reason">
+          <option class="es">Revisión</option><option class="es">Dolor o urgencia</option><option class="es">Ortodoncia</option><option class="es">Otro</option>
+          <option class="en">Check-up</option><option class="en">Pain or urgent</option><option class="en">Orthodontics</option><option class="en">Other</option>
+        </select></label>
+      <label><span class="es">¿Cuándo te viene mejor?</span><span class="en">When suits you best?</span>
+        <select name="when"><option class="es">Mañanas</option><option class="es">Tardes</option><option class="en">Mornings</option><option class="en">Afternoons</option></select></label>
+      <label class="check"><input type="checkbox" name="ok"><span><span class="es">Acepto que la clínica me contacte por WhatsApp, teléfono o email para darme cita.</span><span class="en">I agree the clinic may contact me by WhatsApp, phone or email to book my visit.</span></span></label>
+      <button class="btn btn-main" type="submit"><span class="es">Quiero cita</span><span class="en">Book me in</span></button>
+      <div class="done" id="demo-done">
+        <span class="es"><b>Así funcionaría:</b> en un minuto te llegaría este WhatsApp: «Hola, soy Laura de Clínica Dental Lumbre. Hemos recibido tu mensaje. ¿Te viene bien mañana a las 17:30 o prefieres otra hora?» La clínica lo ve todo en su bandeja.</span>
+        <span class="en"><b>Here's how it would work:</b> within a minute you'd get this WhatsApp: "Hi, this is Laura at Clínica Dental Lumbre. We got your message. Does tomorrow at 5:30 pm work, or would another time suit you better?" The clinic sees it all in its inbox.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="es">Clínica Dental Lumbre es una clínica ficticia. Web de demostración creada por SP8.digital.</span><span class="en">Clínica Dental Lumbre is a made-up clinic. Demo website made by SP8.digital.</span></div>
+    <div><span class="es">Sin cookies de seguimiento. El formulario no envía datos.</span><span class="en">No tracking cookies. The form sends no data.</span></div>
+  </div>
+</footer>
+
+<!-- Real booking: the HighLevel "Primera visita" calendar in the demo sub-account. Loaded only when opened. -->
+<dialog class="booking" id="booking" aria-label="Reservar cita">
+  <div class="bar"><span><span class="es">Primera visita · elige una hora</span><span class="en">First visit · choose a time</span></span><button type="button" data-close-booking aria-label="Cerrar">×</button></div>
+  <iframe title="Calendario de citas" data-src="https://api.leadconnectorhq.com/widget/booking/5Q7DoeDuYHKMWzM3w5Gw" loading="lazy"></iframe>
+</dialog>
+
+<!-- Stand-in chat: replaced by the HighLevel Conversation AI widget in the real demo. -->
+<div class="chat" id="chat" aria-live="polite">
+  <div class="chat-head"><b>Clínica Dental Lumbre</b><small><span class="es">Asistente · responde al momento</span><span class="en">Assistant · replies instantly</span></small></div>
+  <div class="chat-body">
+    <div class="msg bot"><span class="es">¡Hola! Soy el asistente de la clínica. ¿Quieres pedir cita o tienes una pregunta?</span><span class="en">Hi! I'm the clinic's assistant. Would you like to book a visit, or do you have a question?</span></div>
+    <div class="msg me"><span class="es">Me duele una muela desde ayer</span><span class="en">A back tooth has been hurting since yesterday</span></div>
+    <div class="msg bot"><span class="es">Siento que te duela. No puedo darte un diagnóstico, pero sí buscarte hueco hoy. ¿Te viene bien a las 17:30? Si tienes hinchazón que crece, fiebre o te cuesta tragar, llama al 112.</span><span class="en">Sorry it hurts. I can't diagnose anything, but I can find you a slot today. Does 5:30 pm work? If you have swelling that's spreading, a fever or trouble swallowing, call 112.</span></div>
+    <div class="msg me"><span class="es">Sí, perfecto</span><span class="en">Yes, perfect</span></div>
+    <div class="msg bot"><span class="es">Hecho. ¿Me dices tu nombre y tu móvil? Te mando la confirmación por WhatsApp.</span><span class="en">Done. Can I have your name and mobile? I'll send the confirmation on WhatsApp.</span></div>
+  </div>
+  <div class="chat-foot"><span class="es">Conversación de ejemplo. En la demo real aquí responde el asistente de verdad.</span><span class="en">Example conversation. In the live demo the real assistant answers here.</span></div>
+</div>
+<button class="chat-btn" type="button" data-open-chat aria-controls="chat" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span class="es">Escríbenos</span><span class="en">Message us</span>
+</button>
+
+<script>
+  const body = document.body;
+  const setLang = (l) => {
+    body.dataset.lang = l; document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+    document.querySelectorAll('select').forEach((s) => { const first = [...s.options].find((o) => o.classList.contains(l)); if (first) s.value = first.value; });
+    try { localStorage.setItem('lumbre-lang', l); } catch (e) {}
+  };
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)));
+  let saved = null; try { saved = localStorage.getItem('lumbre-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'es'));
+
+  const booking = document.getElementById('booking'), frame = booking.querySelector('iframe');
+  document.querySelectorAll('[data-open-booking]').forEach((b) => b.addEventListener('click', (e) => {
+    if (!booking.showModal) return;   // very old browsers just jump to the card
+    e.preventDefault();
+    if (!frame.src) frame.src = frame.dataset.src;
+    booking.showModal();
+  }));
+  booking.querySelector('[data-close-booking]').addEventListener('click', () => booking.close());
+  booking.addEventListener('click', (e) => { if (e.target === booking) booking.close(); });
+
+  const chat = document.getElementById('chat'), chatBtn = document.querySelector('.chat-btn');
+  // The real HighLevel chat (Conversation AI) replaces the stand-in once it loads.
+  const hlChat = () => window.leadConnector && window.leadConnector.chatWidget;
+  window.addEventListener('LC_chatWidgetLoaded', () => { chat.style.display = 'none'; chatBtn.style.display = 'none'; });
+  document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => {
+    if (hlChat()) { hlChat().openWidget(); return; }
+    const open = !chat.classList.contains('open') || b !== chatBtn;
+    chat.classList.toggle('open', open); chatBtn.setAttribute('aria-expanded', String(open));
+  }));
+
+  document.getElementById('demo-form').addEventListener('submit', (e) => {
+    e.preventDefault();               // demo: nothing is sent anywhere
+    e.target.reset(); setLang(body.dataset.lang);
+    document.getElementById('demo-done').style.display = 'block';
+  });
+</script>
+<!-- HighLevel chat widget "Chat Lumbre demo ES-EN" (demo sub-account), answered by the Conversation AI bot. Labels follow the page language. -->
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b34fe1528a4f33f2354c7f0"></script>
+</body>
+</html>
